@@ -1,250 +1,85 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* Adam Tech — unified visual system | 2026 */
+:root{
+  --at-green:#0b2b26;--at-green-2:#123b33;--at-gold:#f9c74f;--at-gold-dark:#e0b03b;
+  --at-bg:#f7faf9;--at-paper:#fff;--at-ink:#15332d;--at-muted:#687b76;
+  --at-line:rgba(11,43,38,.10);--at-shadow:0 14px 38px rgba(11,43,38,.09);
+  --at-radius:26px;
 }
-
-body{
-    font-family:Arial, sans-serif;
-    background:#0f172a;
-    color:white;
-    overflow-x:hidden;
-}
-
-/* ================= HEADER ================= */
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:'Cairo',sans-serif!important;background:var(--at-bg)!important;color:var(--at-ink)!important;line-height:1.85;overflow-x:hidden}
+a{transition:color .2s ease,background .2s ease,transform .2s ease}
 header{
-    width:100%;
-    background:#111827;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 60px;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 0 20px rgba(0,0,0,0.4);
+ background:var(--at-green)!important;color:#fff!important;padding:14px clamp(12px,3vw,34px)!important;
+ position:sticky!important;top:0;z-index:1000;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:10px!important;
+ border-bottom:3px solid rgba(249,199,79,.55)!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important
 }
-
-.logo{
-    font-size:32px;
-    font-weight:bold;
-    color:#38bdf8;
+.logo{font-size:clamp(1.55rem,4vw,2.15rem)!important;font-weight:900!important;color:var(--at-gold)!important}
+header nav{width:100%;max-width:1120px;margin:auto}
+header nav ul{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:5px 8px!important;list-style:none!important;margin:0!important;padding:0!important}
+header nav ul li a{display:inline-flex!important;align-items:center;justify-content:center;color:#fff!important;font-weight:800!important;font-size:clamp(.82rem,2.2vw,1rem)!important;padding:8px 15px!important;border-radius:999px!important;white-space:nowrap}
+header nav ul li a:hover,header nav ul li a.active{background:var(--at-gold)!important;color:var(--at-green)!important;box-shadow:0 5px 18px rgba(249,199,79,.23)!important}
+main{width:100%}
+.hero{background:linear-gradient(135deg,#e0f2fe 0%,#dcfce7 100%)!important;color:var(--at-ink)!important;border-radius:0 0 38px 38px!important;padding:clamp(48px,7vw,92px) 20px!important;margin:0 auto 52px!important}
+.hero h1,.hero h2{color:var(--at-green)!important;font-weight:900!important;line-height:1.45}
+.hero h1 span{color:var(--at-gold-dark)!important}
+.hero p{color:#243b36!important;line-height:2!important}
+.hero-badge{border:1px solid var(--at-line);box-shadow:0 8px 20px rgba(11,43,38,.06)!important}
+.section,.tutorials-container{width:min(1120px,calc(100% - 32px))!important;margin-left:auto!important;margin-right:auto!important}
+.section-title,.page-title{color:var(--at-green)!important;font-weight:900!important;text-align:center!important;line-height:1.5!important;margin:38px auto 46px!important}
+.section-title:after,.page-title:after{background:var(--at-gold)!important;border-radius:99px!important}
+.card,.game-card,.app-card,.video-card,.about-card,.contact-card,.tutorial-item{
+ background:var(--at-paper)!important;color:var(--at-ink)!important;border:1px solid var(--at-line)!important;
+ border-radius:var(--at-radius)!important;box-shadow:var(--at-shadow)!important;overflow:hidden
 }
-
-nav ul{
-    display:flex;
-    list-style:none;
+.card,.game-card,.app-card,.video-card,.about-card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.game-card:hover,.app-card:hover,.video-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(11,43,38,.13)!important}
+.card h3,.game-card h2,.game-card h3,.app-card h2,.app-card h3,.video-title,.about-card h2{color:var(--at-green)!important;font-weight:900!important}
+.card p,.game-card p,.app-card p,.video-desc,.about-text{color:var(--at-muted)!important;line-height:1.95}
+.game-card,.app-card{margin:24px auto!important;max-width:920px}
+.card-header-icon,.app-header{background:var(--at-green)!important;color:var(--at-gold)!important}
+.game-icon,.quran-icon{border-radius:22px!important;box-shadow:0 12px 28px rgba(0,0,0,.13)}
+.app-content,.card-content{background:#fff!important;color:var(--at-ink)!important}
+.version-badge{background:#f0f4f3!important;color:#52635f!important;border:1px solid var(--at-line)!important;border-radius:999px!important}
+.btn,.btn-download,.download-btn{background:var(--at-green)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:900!important;padding:12px 25px!important;box-shadow:0 8px 18px rgba(11,43,38,.13)!important}
+.btn:hover,.btn-download:hover,.download-btn:hover{background:var(--at-gold)!important;color:var(--at-green)!important;transform:translateY(-2px)}
+.tutorials-container{background:#fff!important;border-radius:30px!important;padding:clamp(16px,3vw,30px)!important;box-shadow:var(--at-shadow)!important}
+.tutorial-item{margin:14px 0!important;box-shadow:none!important;border-radius:22px!important}
+.tutorial-title{color:var(--at-green)!important;border-radius:22px!important;gap:12px!important}
+.title-text,.tutorial-name{color:var(--at-green)!important;font-weight:900!important}
+.tutorial-num{color:var(--at-muted)!important}
+.icon-box{background:#eff4f2!important;color:var(--at-green)!important;border-radius:16px!important}
+.toggle-icon{background:#f1f5f9!important;color:#52635f!important;border-radius:50%!important}
+.tutorial-content{color:#42534f!important;line-height:2!important}
+.video-grid{width:min(1120px,calc(100% - 32px))!important;margin:0 auto 55px!important;gap:24px!important}
+.video-container{background:var(--at-green)!important}
+.direct-link-btn{background:linear-gradient(120deg,#f9c74f,#ed9d22)!important;color:var(--at-green)!important;border-radius:999px!important;font-weight:900!important;box-shadow:0 10px 24px rgba(249,199,79,.25)!important}
+.direct-link-btn:hover{transform:translateY(-3px)!important}
+.contact-banner,.conclusion-banner{background:var(--at-green)!important;color:#fff!important;border-radius:28px!important}
+.contact-banner h2,.conclusion-banner h2{color:var(--at-gold)!important}
+footer{background:#081f1b!important;color:#c1ceca!important;border-top:4px solid var(--at-gold)!important;padding:34px 18px!important}
+footer strong{color:var(--at-gold)!important}
+.social-links a{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.08)}
+.social-links a:hover{background:var(--at-gold)!important;color:var(--at-green)!important}
+#backToTop{background:var(--at-gold)!important;color:var(--at-green)!important;box-shadow:var(--at-shadow)!important}
+input,textarea{font-family:'Cairo',sans-serif!important}
+:focus-visible{outline:3px solid var(--at-gold)!important;outline-offset:3px}
+@media(max-width:650px){
+ html{scroll-padding-top:190px}
+ header{padding:12px 8px!important;gap:7px!important}
+ header nav ul{gap:4px 5px!important}
+ header nav ul li a{padding:7px 11px!important;font-size:.88rem!important}
+ .hero{padding:48px 18px!important;border-radius:0 0 28px 28px!important;margin-bottom:36px!important}
+ .hero h1{font-size:clamp(1.7rem,7vw,2.2rem)!important}
+ .hero p{font-size:1rem!important}
+ .section,.tutorials-container{width:calc(100% - 22px)!important}
+ .section-title,.page-title{font-size:1.65rem!important;margin:30px auto 38px!important}
+ .cards{grid-template-columns:1fr!important;gap:18px!important}
+ .card,.game-card,.app-card,.about-card{border-radius:22px!important}
+ .tutorials-container{padding:12px!important}
+ .tutorial-title{padding:14px!important}
+ .video-grid{width:calc(100% - 22px)!important;grid-template-columns:1fr!important}
+ .direct-link-btn{font-size:1rem!important;padding:13px 18px!important;text-align:center}
 }
-
-nav ul li{
-    margin-left:25px;
-}
-
-nav ul li a{
-    color:white;
-    text-decoration:none;
-    font-size:18px;
-    transition:0.3s;
-}
-
-nav ul li a:hover{
-    color:#38bdf8;
-}
-
-/* ================= HERO ================= */
-
-.hero{
-    height:90vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
-    background:linear-gradient(
-        rgba(15,23,42,0.8),
-        rgba(15,23,42,0.9)
-    ),
-    url('https://picsum.photos/1600/900');
-    
-    background-size:cover;
-    background-position:center;
-}
-
-.hero h1{
-    font-size:70px;
-    color:#38bdf8;
-    margin-bottom:20px;
-    animation:fadeIn 1s ease;
-}
-
-.hero p{
-    font-size:22px;
-    max-width:750px;
-    line-height:1.8;
-    margin-bottom:35px;
-    color:#e2e8f0;
-}
-
-/* ================= BUTTON ================= */
-
-.btn{
-    padding:15px 35px;
-    background:#38bdf8;
-    color:white;
-    text-decoration:none;
-    border-radius:12px;
-    font-size:18px;
-    transition:0.3s;
-    display:inline-block;
-    border:none;
-    cursor:pointer;
-}
-
-.btn:hover{
-    background:#0ea5e9;
-    transform:scale(1.05);
-}
-
-/* ================= SECTION ================= */
-
-.section{
-    padding:80px 60px;
-}
-
-.section-title{
-    text-align:center;
-    font-size:45px;
-    color:#38bdf8;
-    margin-bottom:50px;
-}
-
-/* ================= CARDS ================= */
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
-}
-
-.card{
-    background:#1e293b;
-    border-radius:20px;
-    overflow:hidden;
-    transition:0.4s;
-    box-shadow:0 0 20px rgba(0,0,0,0.3);
-}
-
-.card:hover{
-    transform:translateY(-12px);
-}
-
-.card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-}
-
-.card-content{
-    padding:25px;
-}
-
-.card-content h3{
-    font-size:25px;
-    margin-bottom:15px;
-}
-
-.card-content p{
-    color:#cbd5e1;
-    line-height:1.7;
-    margin-bottom:20px;
-}
-
-/* ================= CONTACT ================= */
-
-.contact-box{
-    width:100%;
-    max-width:700px;
-    margin:auto;
-    background:#1e293b;
-    padding:40px;
-    border-radius:20px;
-}
-
-.contact-box input,
-.contact-box textarea{
-    width:100%;
-    padding:15px;
-    margin-bottom:20px;
-    border:none;
-    border-radius:12px;
-    background:#334155;
-    color:white;
-    font-size:16px;
-}
-
-.contact-box input:focus,
-.contact-box textarea:focus{
-    outline:none;
-    border:2px solid #38bdf8;
-}
-
-/* ================= FOOTER ================= */
-
-footer{
-    background:#111827;
-    text-align:center;
-    padding:25px;
-    margin-top:60px;
-    color:#94a3b8;
-}
-
-/* ================= ANIMATION ================= */
-
-@keyframes fadeIn{
-
-    from{
-        opacity:0;
-        transform:translateY(40px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:900px){
-
-    header{
-        flex-direction:column;
-        padding:20px;
-    }
-
-    nav ul{
-        margin-top:20px;
-        flex-wrap:wrap;
-        justify-content:center;
-    }
-
-    nav ul li{
-        margin:10px;
-    }
-
-    .hero h1{
-        font-size:45px;
-    }
-
-    .hero p{
-        font-size:18px;
-    }
-
-    .section{
-        padding:60px 25px;
-    }
-
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
