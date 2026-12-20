@@ -26,15 +26,4 @@ if(search){
 }
 const year=document.querySelector('[data-year]');
 if(year)year.textContent=new Date().getFullYear();
-const form=document.querySelector('#contactForm');
-if(form){
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const name=form.elements.name?.value.trim()||'';
-    const message=form.elements.message?.value.trim()||'';
-    const email=form.elements.email?.value.trim()||'';
-    const phone='249124975562';
-    const body=`مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تم إرسال هذه الرسالة عبر موقعك (التقني الدومة):\n\nالاسم: ${name}\n${email?'البريد: '+email+'\n':''}\nالرسالة:\n${message}`;
-    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(body),'_blank','noopener');
-  });
-}
+
