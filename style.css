@@ -146,3 +146,63 @@ body{background:#f4fbfa;color:#0b2b26}
   .global-contact-strip{gap:7px}
   .global-contact-strip a{font-size:.82rem;padding:7px 11px}
 }
+
+
+/* Adam Tech unified mobile header - same placement as the Contact page */
+.brand{direction:rtl;display:flex;flex-direction:row;align-items:center;gap:10px}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;background:rgba(249,199,79,.13);border:1px solid rgba(249,199,79,.45);color:#f9c74f;font-size:1.05rem}
+.brand-copy{display:flex;flex-direction:column;text-align:right;line-height:1.2}
+.brand-title{display:block}
+.brand-copy small{display:block;color:#c9d9d2;font-size:.62rem;letter-spacing:2px;font-weight:600}
+@media(max-width:700px){
+  .site-header{position:sticky;top:0;z-index:1000}
+  .header-inner{
+    display:grid!important;
+    grid-template-columns:44px minmax(0,1fr);
+    grid-template-areas:"menu brand";
+    direction:ltr!important;
+    align-items:center;
+    justify-content:initial;
+    flex-wrap:nowrap;
+    gap:12px;
+    min-height:78px;
+    padding:8px 22px;
+  }
+  .header-inner .menu-toggle{
+    grid-area:menu;display:grid!important;place-items:center;
+    justify-self:start;order:initial;margin:0!important;
+    width:44px;height:44px;flex:0 0 44px;
+    border:1px solid rgba(249,199,79,.4);
+    background:rgba(255,255,255,.06);color:#f9c74f;
+    border-radius:14px;font-size:1.3rem;cursor:pointer;
+  }
+  .header-inner .brand{
+    grid-area:brand;justify-self:end;order:initial;margin:0!important;
+    display:flex;direction:rtl;align-items:center;gap:10px;
+    text-align:right;min-width:0;
+  }
+  .header-inner .brand-copy{min-width:0}
+  .header-inner .brand-title{font-size:clamp(1.1rem,4.8vw,1.42rem);white-space:nowrap}
+  .header-inner .brand-copy small{font-size:.58rem}
+  .header-inner .nav{
+    display:none;position:absolute;top:100%;right:0;left:0;
+    width:100%;padding:14px 16px 18px;
+    background:#0b2b26;border-top:1px solid rgba(249,199,79,.25);
+    border-bottom:3px solid #f9c74f;border-radius:0 0 18px 18px;
+    box-shadow:0 16px 35px rgba(0,0,0,.18);
+    flex-direction:row;align-items:stretch;flex-wrap:wrap;gap:9px;
+  }
+  .header-inner .nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-inner .nav a{
+    display:flex;align-items:center;justify-content:center;
+    min-height:48px;padding:8px 10px;text-align:center;
+    border-radius:28px;background:rgba(255,255,255,.07);
+    color:#f4f7f5;font-size:.94rem;
+  }
+  .header-inner .nav a:hover,.header-inner .nav a.active{background:#f9c74f;color:#0b2b26}
+}
+@media(max-width:380px){
+  .header-inner{padding-left:14px;padding-right:14px;gap:8px}
+  .header-inner .brand-mark{flex-basis:36px;width:36px;height:36px}
+  .header-inner .brand-title{font-size:1.05rem}
+}

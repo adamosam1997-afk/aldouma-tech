@@ -366,6 +366,71 @@
     .quick-whatsapp { position:fixed; right:18px; bottom:18px; z-index:800; display:flex; align-items:center; gap:9px; padding:11px 16px; border-radius:999px; color:#fff; background:#25d366; box-shadow:0 8px 24px rgba(37,211,102,.3); font-weight:800; font-size:.9rem; }
     .quick-whatsapp:hover { background:#1ebe5d; transform:translateY(-2px); }
     @media(max-width:480px){ .quick-whatsapp{right:12px;bottom:12px;width:48px;height:48px;padding:0;justify-content:center}.quick-whatsapp span{display:none} }
+  
+    /* موضع موحد للهيدر على الهاتف: القائمة يساراً والشعار يميناً */
+    .brand { direction: rtl; flex-direction: row; gap: 10px; }
+    .brand-copy { display: flex; flex-direction: column; text-align: right; line-height: 1.2; }
+    .brand-title { display: block; }
+    .brand-copy small { display: block; color: #c9d9d2; font-size: .62rem; letter-spacing: 2px; font-weight: 600; }
+    @media (max-width: 850px) {
+      .site-header { position: sticky; top: 0; }
+      .header-inner {
+        display: grid !important;
+        grid-template-columns: 44px minmax(0,1fr);
+        grid-template-areas: "menu brand";
+        direction: ltr !important;
+        align-items: center;
+        justify-content: initial;
+        gap: 12px;
+        min-height: 78px;
+        padding: 8px 22px;
+      }
+      .header-inner .menu-toggle {
+        grid-area: menu;
+        display: grid !important;
+        place-items: center;
+        justify-self: start;
+        order: initial;
+        margin: 0 !important;
+        width: 44px;
+        height: 44px;
+      }
+      .header-inner .brand {
+        grid-area: brand;
+        justify-self: end;
+        order: initial;
+        margin: 0 !important;
+        direction: rtl;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-align: right;
+      }
+      .brand-mark { flex: 0 0 40px; width: 40px; height: 40px; }
+      .brand-title { font-size: clamp(1.1rem, 4.8vw, 1.42rem); }
+      .brand-copy small { font-size: .58rem; }
+      .header-inner .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%; right: 0; left: 0;
+        width: 100%;
+        padding: 14px 16px 18px;
+        background: #0b2b26;
+        border-top: 1px solid rgba(249,199,79,.25);
+        border-bottom: 3px solid #f9c74f;
+        border-radius: 0 0 18px 18px;
+        box-shadow: 0 16px 35px rgba(0,0,0,.18);
+      }
+      .header-inner .main-nav.open { display: block; }
+      .header-inner .main-nav ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+      .header-inner .main-nav ul li a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; text-align: center; border-radius: 28px; background: rgba(255,255,255,.07); color: #f4f7f5; }
+    }
+    @media (max-width: 380px) {
+      .header-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
+      .brand-mark { flex-basis: 36px; width: 36px; height: 36px; }
+      .brand-title { font-size: 1.05rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -373,7 +438,7 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Adam Tech - الرئيسية">
         <span class="brand-mark"><i class="fa-solid fa-code"></i></span>
-        <span>التقني الدومة</span>
+        <span class="brand-copy"><span class="brand-title">التقني الدومة</span><small>ADAM TECH</small></span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="فتح قائمة التنقل" aria-expanded="false">
@@ -519,5 +584,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   </script>
-<a class="quick-whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span></a>\n</body>
+<a class="quick-whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span></a>
+</body>
 </html>
