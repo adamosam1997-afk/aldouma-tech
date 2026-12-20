@@ -1,102 +1,40 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b2b26">
-  <meta name="description" content="تواصل مع التقني الدومة - Adam Tech">
-  <title>تواصل معنا | التقني الدومة - Adam Tech</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <link rel="stylesheet" href="style.css">
-  
-</head>
-<body>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Adam Tech - الرئيسية"><span class="brand-mark"><i class="fa-solid fa-code"></i></span><span class="brand-copy"><span class="brand-title">التقني الدومة</span><small>ADAM TECH</small></span></a><button class="menu-toggle" aria-label="فتح قائمة التنقل" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="nav"><a href="index.html">الرئيسية</a><a href="games.html">الألعاب</a><a href="app.html">التطبيقات</a><a href="tutorials.html">الشروحات</a><a href="videos.html">الفيديوهات</a><a href="about.html">من نحن</a><a class="active" href="contact.html">تواصل</a></nav></div></header>
+document.addEventListener("DOMContentLoaded", function () {
 
-  <main class="page-wrap">
-    <section class="intro">
-      <span class="eyebrow"><i class="fa-regular fa-comments"></i> نحن بالقرب منك</span>
-      <h1>تواصل مع المطور</h1>
-      <p>لديك فكرة مشروع أو استفسار؟ يسعدني تواصلك.</p>
-    </section>
+    const contactForm = document.getElementById("contactForm");
 
-    <section class="contact-layout" aria-label="وسائل التواصل ونموذج الرسالة">
-      <aside class="profile-panel">
-        <div class="profile-content">
-          <span class="tag">Adam Tech</span>
-          <h2>التقني الدومة</h2>
-          <p>للتواصل والاستفسارات ومناقشة أفكار المشاريع التقنية.</p>
+    const phoneNumber = "249124975562";
 
-          <div class="contact-methods">
-            <a class="method whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer">
-              <span class="method-icon"><i class="fa-brands fa-whatsapp"></i></span>
-              <span><small>واتساب – اضغط للمراسلة</small><strong dir="ltr">+249 124 975 562</strong></span>
-            </a>
-            <a class="method" href="https://m.me/adm.sam.lyan" target="_blank" rel="noopener noreferrer">
-              <span class="method-icon"><i class="fa-brands fa-facebook-messenger"></i></span>
-              <span><small>ماسنجر</small><strong>مراسلة عبر فيسبوك</strong></span>
-            </a>
-            <a class="method" href="https://t.me/+249903230697" target="_blank" rel="noopener noreferrer">
-              <span class="method-icon"><i class="fa-brands fa-telegram"></i></span>
-              <span><small>تليجرام</small><strong>تواصل عبر تليجرام</strong></span>
-            </a>
-          </div>
-        </div>
-      </aside>
+    const fixedMessage =
+        "مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تواصلت معك عبر موقعك (التقني الدومة).";
 
-      <section class="form-panel">
-        <div class="form-heading">
-          <span class="icon"><i class="fa-solid fa-paper-plane"></i></span>
-          <span>
-            <h2>أرسل رسالتك</h2>
-            <p>اكتب بياناتك وسيتم فتح واتساب برسالتك جاهزة للإرسال.</p>
-          </span>
-        </div>
+    if (contactForm) {
 
-        <form id="contactForm">
-          <div class="field">
-            <label for="name">الاسم</label>
-            <div class="input-wrap">
-              <i class="fa-regular fa-user"></i>
-              <input type="text" id="name" name="name" placeholder="اكتب اسمك الكريم" autocomplete="name" required>
-            </div>
-          </div>
+        contactForm.addEventListener("submit", function (event) {
 
-          <div class="field">
-            <label for="message">الرسالة</label>
-            <div class="input-wrap">
-              <i class="fa-regular fa-comment-dots"></i>
-              <textarea id="message" name="message" placeholder="اكتب تفاصيل رسالتك هنا..." required></textarea>
-            </div>
-          </div>
+            event.preventDefault();
 
-          <button class="send-btn" type="submit">
-            <i class="fa-brands fa-whatsapp"></i>
-            إرسال عبر واتساب
-          </button>
-          <p class="form-note">لن يتم حفظ الرسالة في الموقع؛ ستُفتح في واتساب لتأكيد الإرسال بنفسك.</p>
-        </form>
-      </section>
-    </section>
-  </main>
+            const name = document.getElementById("name").value.trim();
+            const message = document.getElementById("message").value.trim();
 
-  <footer>
-    <div class="footer-inner">
-      <p>جميع الحقوق محفوظة © <strong>التقني الدومة – أدم عصام الدين عبدالله عليان</strong> 2026</p>
-      <div class="social-links" aria-label="روابط التواصل">
-        <a href="https://m.me/adm.sam.lyan" target="_blank" rel="noopener noreferrer" aria-label="ماسنجر"><i class="fa-brands fa-facebook-messenger"></i></a>
-        <a href="https://t.me/+249903230697" target="_blank" rel="noopener noreferrer" aria-label="تليجرام"><i class="fa-brands fa-telegram"></i></a>
-        <a href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
-      </div>
-    </div>
-  </footer>
+            if (!name || !message) {
+                alert("الرجاء إدخال الاسم والرسالة.");
+                return;
+            }
 
-  <button id="backToTop" aria-label="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+            const whatsappMessage =
+                fixedMessage +
+                "\n\nالاسم: " + name +
+                "\n\nالرسالة:\n" + message;
 
-  <a class="quick-whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span></a>
+            const whatsappURL =
+                "https://wa.me/" + phoneNumber +
+                "?text=" + encodeURIComponent(whatsappMessage);
 
-<script src="script.js"></script>
-<script src="js/contact-links.js"></script>
-</body>
-</html>
+            window.open(whatsappURL, "_blank");
+
+        });
+
+    }
+
+});
