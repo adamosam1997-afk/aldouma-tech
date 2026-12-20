@@ -34,7 +34,7 @@ if(form){
     const message=form.elements.message?.value.trim()||'';
     const email=form.elements.email?.value.trim()||'';
     const phone='249124975562';
-    const body=`مرحباً باشمهندس أدم عصام الدين عبدالله عليان، وصلتني رسالة عبر موقع التقني الدومة:\n\nالاسم: ${name}\n${email?'البريد: '+email+'\n':''}\nالرسالة:\n${message}`;
+    const body=`مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تم إرسال هذه الرسالة عبر موقعك (التقني الدومة):\n\nالاسم: ${name}\n${email?'البريد: '+email+'\n':''}\nالرسالة:\n${message}`;
     window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(body),'_blank','noopener');
   });
 }

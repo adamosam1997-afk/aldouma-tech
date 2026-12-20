@@ -571,7 +571,11 @@
 
       const phoneNumber = "249124975562";
       const text = encodeURIComponent(
-        `مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تم إرسال هذه الرسالة عبر موقعك (التقني الدومة):\n\n👤 الاسم: ${name}\n💬 الرسالة:\n${message}`
+        `مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تم إرسال هذه الرسالة عبر موقعك (التقني الدومة):
+
+👤 الاسم: ${name}
+💬 الرسالة:
+${message}`
       );
       window.open(`https://wa.me/${phoneNumber}?text=${text}`, "_blank", "noopener");
     });
@@ -585,5 +589,6 @@
     });
   </script>
 <a class="quick-whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span></a>
+<script src="js/contact-links.js"></script>
 </body>
 </html>
