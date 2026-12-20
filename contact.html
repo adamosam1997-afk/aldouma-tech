@@ -3,39 +3,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const contactForm = document.getElementById("contactForm");
 
-    const phoneNumber = "249124975562";
+    if (!contactForm) return;
 
-    const fixedMessage =
-        "مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تواصلت معك عبر موقعك (التقني الدومة).";
+    contactForm.addEventListener("submit", function (event) {
 
-    if (contactForm) {
+        event.preventDefault();
 
-        contactForm.addEventListener("submit", function (event) {
+        const nameInput = document.getElementById("name");
+        const messageInput = document.getElementById("message");
 
-            event.preventDefault();
+        if (!nameInput || !messageInput) {
+            console.error("لم يتم العثور على حقول الاسم أو الرسالة.");
+            return;
+        }
 
-            const name = document.getElementById("name").value.trim();
-            const message = document.getElementById("message").value.trim();
+        const name = nameInput.value.trim();
+        const message = messageInput.value.trim();
 
-            if (!name || !message) {
-                alert("الرجاء إدخال الاسم والرسالة.");
-                return;
-            }
+        if (!name || !message) {
+            alert("الرجاء إدخال الاسم والرسالة.");
+            return;
+        }
 
-            const whatsappMessage =
-                fixedMessage +
-                "\n\nالاسم: " + name +
-                "\n\nالرسالة:\n" + message;
+        const phoneNumber = "249124975562";
 
-            const whatsappURL =
-                "https://api.whatsapp.com/send?phone=" +
-                phoneNumber +
-                "&text=" + encodeURIComponent(whatsappMessage);
+        const fixedMessage =
+            "مرحباً باشمهندس أدم عصام الدين عبدالله عليان، تواصلت معك عبر موقعك (التقني الدومة).";
 
-            window.location.href = whatsappURL;
+        const whatsappMessage =
+            fixedMessage +
+            "\n\nالاسم: " + name +
+            "\n\nالرسالة:\n" + message;
 
-        });
+        const whatsappURL =
+            "https://wa.me/" + phoneNumber +
+            "?text=" + encodeURIComponent(whatsappMessage);
 
-    }
+        window.location.assign(whatsappURL);
+
+    });
 
 });
