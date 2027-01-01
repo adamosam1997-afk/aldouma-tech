@@ -1,5 +1,374 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="شاهد المحتوى المرئي والشروحات التقنية في مكان واحد. أضف روابط الفيديوهات أو قوائم التشغيل الخاصة بك."><meta name="theme-color" content="#0b2b26"><title>الفيديوهات | التقني الدومة</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Adam Tech - الرئيسية"><span class="brand-mark"><i class="fa-solid fa-code"></i></span><span class="brand-copy"><span class="brand-title">التقني الدومة</span><small>ADAM TECH</small></span></a><button class="menu-toggle" aria-label="فتح قائمة التنقل" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="nav"><a href="index.html">الرئيسية</a><a class="" href="games.html">الألعاب</a><a class="" href="app.html">التطبيقات</a><a class="" href="tutorials.html">الشروحات</a><a class="active" href="videos.html">الفيديوهات</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></nav></div></header><main><section class="page-hero"><div class="container"><span class="eyebrow">ADAM TECH / الفيديوهات</span><h1>الفيديوهات</h1><p>شاهد المحتوى المرئي والشروحات التقنية في مكان واحد. أضف روابط الفيديوهات أو قوائم التشغيل الخاصة بك.</p></div></section><section class="section"><div class="container"><div class="toolbar"><span class="gold">تصفح المحتوى</span><input class="search" data-search type="search" placeholder="ابحث في هذا القسم..." aria-label="بحث"></div><div class="grid"><article class="card item-card" data-item><div class="item-cover">▶️</div><div class="item-body"><h3>شروحات التطبيقات</h3><p>فيديوهات توضح خطوات بناء التطبيقات وتجربة استخدامها.</p><div class="item-meta">فيديوهات</div><a class="card-link" href="contact.html">أضف رابط الفيديو ←</a></div></article>
-<article class="card item-card" data-item><div class="item-cover">💡</div><div class="item-body"><h3>نصائح تقنية</h3><p>مقاطع قصيرة حول أدوات ومفاهيم تقنية مفيدة.</p><div class="item-meta">محتوى تقني</div><a class="card-link" href="contact.html">قريباً ←</a></div></article>
-<article class="card item-card" data-item><div class="item-cover">🎮</div><div class="item-body"><h3>تطوير الألعاب</h3><p>محتوى حول تصميم الألعاب ومراحل التطوير.</p><div class="item-meta">Unity</div><a class="card-link" href="contact.html">قريباً ←</a></div></article>
-</div><p class="notice" style="margin-top:22px">ملاحظة: هذه بطاقات تأسيسية جاهزة. أضف روابط التحميل أو المشاهدة الفعلية وبيانات كل مشروع قبل نشر الموقع.</p></div></section></main><footer class="site-footer"><div class="container footer-inner"><p>© <span data-year></span> التقني الدومة – جميع الحقوق محفوظة.</p><div class="social" aria-label="روابط التواصل"><a href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a><a href="https://m.me/adm.sam.lyan" target="_blank" rel="noopener noreferrer" aria-label="ماسنجر" title="ماسنجر"><i class="fa-brands fa-facebook-messenger"></i></a><a href="https://t.me/+249903230697" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام"><i class="fa-brands fa-telegram"></i></a></div></div></footer><a class="quick-whatsapp" href="https://wa.me/249124975562" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span></a><button class="back-top" aria-label="العودة للأعلى">↑</button><script src="script.js"></script><script src="js/contact-links.js"></script>
-</body></html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="شاهد فيديوهات التقني الدومة Adam Tech، وشروحات التطبيقات والألعاب والمحتوى التقني.">
+
+    <meta name="theme-color" content="#0b2b26">
+
+    <title>الفيديوهات | التقني الدومة - Adam Tech</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* صفحة الفيديوهات */
+
+        .videos-intro {
+            max-width: 750px;
+            line-height: 1.9;
+        }
+
+        .videos-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .youtube-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #d62828;
+            font-weight: 700;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 280px), 1fr)
+            );
+            gap: 25px;
+            align-items: start;
+        }
+
+        .video-card {
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .video-frame {
+            width: 100%;
+            max-width: 360px;
+            margin: auto;
+            aspect-ratio: 9 / 16;
+            background: #000;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .video-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-details {
+            padding: 20px;
+        }
+
+        .video-details h3 {
+            margin-bottom: 10px;
+        }
+
+        .video-details p {
+            line-height: 1.8;
+        }
+
+        .video-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted, #777);
+            font-size: 13px;
+            margin: 12px 0 18px;
+        }
+
+        .youtube-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 18px;
+            background: #d62828;
+            color: #fff;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .youtube-button:hover {
+            background: #b51f1f;
+            transform: translateY(-2px);
+        }
+
+        .coming-soon {
+            margin-top: 35px;
+            padding: 25px;
+            text-align: center;
+            border: 1px dashed rgba(128, 128, 128, .4);
+            border-radius: 15px;
+        }
+
+        .coming-soon i {
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: var(--gold, #f9c74f);
+        }
+
+        .coming-soon p {
+            line-height: 1.8;
+            margin: 8px 0 0;
+        }
+
+        @media (max-width: 600px) {
+            .videos-heading {
+                align-items: flex-start;
+            }
+
+            .video-frame {
+                max-width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .youtube-button {
+                transition: none;
+            }
+
+            .youtube-button:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a class="brand" href="index.html"
+           aria-label="Adam Tech - الرئيسية">
+
+            <span class="brand-mark">
+                <i class="fa-solid fa-code"></i>
+            </span>
+
+            <span class="brand-copy">
+                <span class="brand-title">التقني الدومة</span>
+                <small>ADAM TECH</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle"
+                aria-label="فتح قائمة التنقل"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav">
+            <a href="index.html">الرئيسية</a>
+            <a href="games.html">الألعاب</a>
+            <a href="app.html">التطبيقات</a>
+            <a href="tutorials.html">الشروحات</a>
+            <a class="active" href="videos.html">الفيديوهات</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">تواصل</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+
+            <span class="eyebrow">
+                ADAM TECH / VIDEO GALLERY
+            </span>
+
+            <h1>الفيديوهات</h1>
+
+            <p class="videos-intro">
+                اكتشف المحتوى المرئي للتقني الدومة،
+                وتابع الفيديوهات والشروحات التقنية
+                ومراحل تطوير التطبيقات والألعاب.
+            </p>
+
+        </div>
+    </section>
+
+
+    <section class="section">
+        <div class="container">
+
+            <div class="toolbar">
+                <span class="gold">تصفح المحتوى</span>
+
+                <input
+                    class="search"
+                    data-search
+                    type="search"
+                    placeholder="ابحث في الفيديوهات..."
+                    aria-label="البحث في الفيديوهات">
+            </div>
+
+
+            <div class="videos-heading">
+
+                <div>
+                    <h2>أحدث الفيديوهات</h2>
+                    <p>شاهد المحتوى مباشرة من داخل الموقع.</p>
+                </div>
+
+                <span class="youtube-label">
+                    <i class="fa-brands fa-youtube"></i>
+                    YouTube Shorts
+                </span>
+
+            </div>
+
+
+            <div class="video-grid">
+
+                <article class="card video-card" data-item>
+
+                    <div class="video-frame">
+
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/Cq3EkIxjrvs"
+                            title="فيديو من التقني الدومة - Adam Tech"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+                    <div class="video-details">
+
+                        <h3>فيديو من التقني الدومة</h3>
+
+                        <p>
+                            شاهد هذا المقطع من محتوى Adam Tech
+                            مباشرة من خلال الموقع.
+                        </p>
+
+                        <div class="video-meta">
+                            <i class="fa-solid fa-video"></i>
+                            <span>فيديو قصير | YouTube</span>
+                        </div>
+
+                        <a
+                            class="youtube-button"
+                            href="https://youtube.com/shorts/Cq3EkIxjrvs"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="fa-brands fa-youtube"></i>
+                            مشاهدة على YouTube
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="coming-soon">
+
+                <i class="fa-solid fa-film"></i>
+
+                <h3>المزيد من الفيديوهات قريباً</h3>
+
+                <p>
+                    سيتم إضافة المزيد من الشروحات والمقاطع
+                    المتعلقة بالتطبيقات والألعاب والمشاريع التقنية.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+
+        <p>
+            © <span data-year></span>
+            التقني الدومة – جميع الحقوق محفوظة.
+        </p>
+
+        <div class="social" aria-label="روابط التواصل">
+
+            <a href="https://wa.me/249124975562"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="واتساب"
+               title="واتساب">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://m.me/adm.sam.lyan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="ماسنجر"
+               title="ماسنجر">
+                <i class="fa-brands fa-facebook-messenger"></i>
+            </a>
+
+            <a href="https://t.me/+249903230697"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="تليجرام"
+               title="تليجرام">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+
+        </div>
+
+    </div>
+</footer>
+
+
+<a class="quick-whatsapp"
+   href="https://wa.me/249124975562"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="تواصل عبر واتساب">
+
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>تواصل واتساب</span>
+
+</a>
+
+
+<button class="back-top" aria-label="العودة للأعلى">
+    ↑
+</button>
+
+
+<script src="script.js"></script>
+<script src="js/contact-links.js"></script>
+
+</body>
+</html>
